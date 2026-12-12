@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Cutie Khushu! 🎀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --shin-red: #ef3e36;
+      --shin-yellow: #ffd13b;
+      --shin-teal: #2ec4b6;
+      --chocobi-green: #4cd97b;
+      --chocobi-pink: #ff6b9d;
+      --cream-bg: #fffdf5;
+      --ink: #1f2421;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Fredoka', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      /* Handcrafted warm scrapbook grid paper texture */
+      background-image:
+        linear-gradient(to right, rgba(235, 217, 184, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(235, 217, 184, 0.45) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .font-hand {
+      font-family: 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    /* Fullscreen Confetti Canvas (non-blocking) */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Floating Pop Text SFX */
+    .sfx-pop {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1000;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      background: var(--shin-red);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: translate(-50%, -50%);
+      animation: floatSfx 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      white-space: nowrap;
+    }
+
+    @keyframes floatSfx {
+      0% { opacity: 0; transform: translate(-50%, -30%) scale(0.6) rotate(-6deg); }
+      25% { opacity: 1; transform: translate(-50%, -70%) scale(1.08) rotate(3deg); }
+      100% { opacity: 0; transform: translate(-50%, -145%) scale(0.95) rotate(-2deg); }
+    }
+
+    /* Top Sticky Navigation Bar */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 12px 14px 6px;
+    }
+
+    .nav-pill {
+      max-width: 480px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 7px 12px;
+      box-shadow: 4px 4px 0 var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .step-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .step-dot.active {
+      background: var(--shin-red);
+      color: #fff;
+      transform: scale(1.12);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* Main Scrapbook Container */
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 10px 14px 42px;
+    }
+
+    /* Multi-Page Views - Instant display */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+      animation: pageSlideIn 0.28s ease-out;
+    }
+
+    @keyframes pageSlideIn {
+      from { transform: translateY(8px); }
+      to { transform: translateY(0); }
+    }
+
+    /* Comic Scrapbook Card */
+    .comic-card {
+      background: #ffffff;
+      border: 3.5px solid var(--ink);
+      border-radius: 24px;
+      padding: 20px 18px 24px;
+      box-shadow: 6px 6px 0 var(--ink);
+      position: relative;
+    }
+
+    /* Tactile Comic Buttons */
+    .comic-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 4px 4px 0 var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+
+    .comic-btn:hover {
+      transform: translate(-1px, -2px);
+      box-shadow: 5px 6px 0 var(--ink);
+    }
+
+    .comic-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .comic-btn:disabled {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .btn-md {
+      padding: 11px 18px;
+      font-size: 15px;
+    }
+
+    .btn-lg {
+      padding: 14px 24px;
+      font-size: 17px;
+      width: 100%;
+    }
+
+    .bg-red { background: var(--shin-red); color: #fff; }
+    .bg-yellow { background: var(--shin-yellow); color: var(--ink); }
+    .bg-teal { background: var(--shin-teal); color: var(--ink); }
+    .bg-green { background: var(--chocobi-green); color: var(--ink); }
+    .bg-white { background: #fff; color: var(--ink); }
+
+    /* Comic Badges */
+    .badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .comic-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    /* Typography */
+    .hero-title {
+      text-align: center;
+      font-size: 29px;
+      line-height: 1.15;
+      margin: 6px 0 14px;
+      font-weight: 700;
+    }
+
+    .hero-name {
+      display: block;
+      font-size: 40px;
+      color: var(--shin-red);
+      text-shadow: 2px 2px 0 var(--ink);
+      margin-top: 2px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 25px;
+      line-height: 1.2;
+      margin: 4px 0 6px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 16px;
+      color: #4b524e;
+      margin: 0 0 14px;
+      line-height: 1.35;
+    }
+
+    /* Chibi Shinchan + Speech Bubble Row */
+    .mascot-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0 18px;
+    }
+
+    .mascot-avatar {
+      width: 106px;
+      height: 106px;
+      flex-shrink: 0;
+      cursor: pointer;
+      animation: bobMascot 2.4s ease-in-out infinite;
+    }
+
+    @keyframes bobMascot {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    .speech-bubble {
+      flex: 1;
+      background: #fff9db;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 11px 13px;
+      position: relative;
+      box-shadow: 3px 3px 0 var(--ink);
+      font-size: 16px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 9px 12px 9px 0;
+      border-style: solid;
+      border-color: transparent var(--ink) transparent transparent;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 7px 10px 7px 0;
+      border-style: solid;
+      border-color: transparent #fff9db transparent transparent;
+    }
+
+    /* Polaroid Frame System */
+    .polaroid {
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      padding: 10px 10px 14px;
+      box-shadow: 5px 5px 0 var(--ink);
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .polaroid:hover {
+      transform: scale(1.02) rotate(0deg) !important;
+    }
+
+    .tilt-left { transform: rotate(-2deg); }
+    .tilt-right { transform: rotate(2deg); }
+    .tilt-slight { transform: rotate(-1deg); }
+
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 82px;
+      height: 20px;
+      background: rgba(239, 62, 54, 0.85);
+      border-left: 2px dashed rgba(255, 255, 255, 0.7);
+      border-right: 2px dashed rgba(255, 255, 255, 0.7);
+      z-index: 4;
+    }
+
+    .washi-yellow {
+      background: rgba(255, 209, 59, 0.9);
+      border-left-color: rgba(31, 36, 33, 0.35);
+      border-right-color: rgba(31, 36, 33, 0.35);
+      transform: translateX(-50%) rotate(2.5deg);
+    }
+
+    .washi-teal {
+      background: rgba(46, 196, 182, 0.88);
+      transform: translateX(-50%) rotate(-2deg);
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      border: 2.5px solid var(--ink);
+      border-radius: 8px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fff5d6 0%, #ffe3ec 100%);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      background: linear-gradient(145deg, #fff7e0 0%, #ffe5ef 100%);
+      cursor: pointer;
+    }
+
+    .photo-frame.missing img {
+      display: none;
+    }
+
+    .photo-frame.missing .photo-fallback {
+      display: flex;
+    }
+
+    .swap-pill {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .polaroid-caption {
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      text-align: center;
+      margin: 8px 0 0;
+      line-height: 1.1;
+    }
+
+    .sticker-tag {
+      position: absolute;
+      bottom: -12px;
+      right: -10px;
+      background: var(--chocobi-pink);
+      color: #fff;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+      transform: rotate(6deg);
+    }
+
+    /* Page 2: Chocobi Box & Report Card */
+    .chocobi-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 10px 0 16px;
+    }
+
+    .chocobi-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .chocobi-btn.shake {
+      animation: boxShake 0.42s ease-in-out;
+    }
+
+    @keyframes boxShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-7deg) scale(1.05); }
+      40% { transform: rotate(7deg) scale(1.05); }
+      60% { transform: rotate(-5deg) scale(1.03); }
+      80% { transform: rotate(5deg) scale(1.03); }
+    }
+
+    .note-box {
+      width: 100%;
+      margin-top: 12px;
+      background: #fffdf5;
+      border: 3px dashed var(--ink);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: center;
+      background: rgba(46, 196, 182, 0.14);
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+      padding: 12px;
+      margin: 14px 0 18px;
+    }
+
+    @media (max-width: 390px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: 2px 2px 0 var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .stat-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .stat-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat-track {
+      width: 100%;
+      height: 11px;
+      background: #e9ecef;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .stat-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* Page 3: Gallery Grid */
+    .gallery-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .gallery-feature {
+      max-width: 265px;
+      margin: 0 auto 20px;
+      position: relative;
+    }
+
+    .shiro-sticker {
+      position: absolute;
+      bottom: -14px;
+      left: -18px;
+      width: 74px;
+      height: 74px;
+      pointer-events: none;
+    }
+
+    /* Page 4: Birthday Cake & Candles */
+    .cake-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 8px 0 16px;
+    }
+
+    .candle-flame {
+      transform-origin: center bottom;
+      animation: flickerFlame 0.6s ease-in-out infinite alternate;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    @keyframes flickerFlame {
+      0% { transform: scale(1) rotate(-2deg); }
+      100% { transform: scale(1.12, 0.92) rotate(3deg); }
+    }
+
+    .candle-flame.out {
+      opacity: 0;
+      transform: scale(0);
+      animation: none;
+    }
+
+    .smoke-puff {
+      opacity: 0;
+    }
+
+    .smoke-puff.rising {
+      animation: smokeUp 1.5s ease-out infinite;
+    }
+
+    @keyframes smokeUp {
+      0% { opacity: 0; transform: translateY(0) scale(0.7); }
+      35% { opacity: 0.85; }
+      100% { opacity: 0; transform: translateY(-18px) scale(1.3); }
+    }
+
+    .letter-card {
+      background: #fffdf5;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 4px 4px 0 var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .letter-card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      color: var(--shin-red);
+    }
+
+    .letter-card p {
+      margin: 0 0 10px;
+      font-size: 17px;
+      line-height: 1.42;
+      font-weight: 700;
+    }
+
+    .nav-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Fullscreen HTML5 Canvas Confetti -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Hidden File Pickers for Sandbox Preview Photo Loading -->
+  <input type="file" id="single-picker" accept="image/*" class="hidden" />
+  <input type="file" id="multi-picker" accept="image/*" multiple class="hidden" />
+
+  <!-- Top Scrapbook Navigation -->
+  <header class="top-nav">
+    <nav class="nav-pill" aria-label="Birthday Scrapbook Navigation">
+      <button id="btn-prev" class="comic-btn btn-sm bg-yellow" onclick="prevPage()" disabled>
+        ← Back
+      </button>
+
+      <div class="step-dots">
+        <button id="dot-1" class="step-dot active" onclick="goToPage(1)" title="Page 1: Cover">1</button>
+        <button id="dot-2" class="step-dot" onclick="goToPage(2)" title="Page 2: Chocobi Box">2</button>
+        <button id="dot-3" class="step-dot" onclick="goToPage(3)" title="Page 3: Photo Scrapbook">3</button>
+        <button id="dot-4" class="step-dot" onclick="goToPage(4)" title="Page 4: Cake & Note">4</button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button id="load-all-btn" class="comic-btn btn-sm bg-yellow hidden" onclick="openMultiPicker()" title="Select Khushu's 3 photos">
+          📸 Add Photos
+        </button>
+        <button class="comic-btn btn-sm bg-green" onclick="fireConfetti(75); popSfx(event, 'Buri Buri! 🎉')" title="Pop Confetti!">
+          🎊 Pop!
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="app-shell">
+    <!-- =====================================================
+         PAGE 1: HOME / COVER PAGE
+         ===================================================== -->
+    <section id="page-1" class="page-view active">
+      <div class="comic-card">
+        <div class="badge-row">
+          <span class="comic-badge bg-yellow">⭐ SPECIAL BIRTHDAY EDITION</span>
+          <span class="comic-badge bg-teal">ACTION BASTARD APPROVED ⚡</span>
+        </div>
+
+        <h1 class="hero-title">
+          Happy Birthday Cutie
+          <span class="hero-name">Khushu! 🎀</span>
+        </h1>
+
+        <!-- Chibi Shinchan-Style Mascot + Speech Bubble -->
+        <div class="mascot-row">
+          <div class="mascot-avatar" onclick="fireConfetti(55); popSfx(event, 'Oho! Cutie Khushu! 💖')" title="Tap Shinchan!">
+            <svg viewBox="0 0 180 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <!-- Chibi Head with iconic chubby cheek profile -->
+              <path d="M52 46 C42 48, 36 62, 38 78 C30 84, 28 102, 42 110 C55 117, 88 117, 108 108 C124 100, 126 74, 118 56 C110 40, 68 38, 52 46 Z" fill="#ffd5b8" stroke="#1f2421" stroke-width="4.5" stroke-linejoin="round"/>
+              <!-- Short Black Buzz Hair -->
+              <path d="M44 58 C44 36, 78 30, 106 42 C120 48, 124 66, 120 82 C115 76, 112 64, 108 58 C95 52, 62 52, 44 58 Z" fill="#1f2421"/>
+              <!-- Ear -->
+              <path d="M116 74 C128 70, 132 88, 118 92" fill="#ffd5b8" stroke="#1f2421" stroke-width="4" stroke-linecap="round"/>
+              <!-- Thick Caterpillar Eyebrows -->
+              <path d="M45 64 Q56 54 67 64" fill="none" stroke="#1f2421" stroke-width="7.5" stroke-linecap="round"/>
+              <path d="M77 63 Q89 53 100 63" fill="none" stroke="#1f2421" stroke-width="7.5" stroke-linecap="round"/>
+              <!-- Big Eyes -->
+              <circle cx="57" cy="77" r="7.5" fill="#1f2421"/>
+              <circle cx="55" cy="74.5" r="2.5" fill="#ffffff"/>
+              <circle cx="88" cy="76" r="7.5" fill="#1f2421"/>
+              <circle cx="86" cy="73.5" r="2.5" fill="#ffffff"/>
+              <!-- Rosy Cheeks -->
+              <ellipse cx="42" cy="92" rx="7" ry="4.5" fill="#ff6b9d" opacity="0.7"/>
+              <ellipse cx="99" cy="91" rx="7" ry="4.5" fill="#ff6b9d" opacity="0.7"/>
+              <!-- Mischievous Smile -->
+              <path d="M62 96 Q72 106 82 95" fill="#ef3e36" stroke="#1f2421" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Red Shirt -->
+              <path d="M54 113 L104 113 L114 146 L44 146 Z" fill="#ef3e36" stroke="#1f2421" stroke-width="4.5" stroke-linejoin="round"/>
+              <!-- Waving Arms -->
+              <path d="M52 117 L26 100" stroke="#ffd5b8" stroke-width="11" stroke-linecap="round"/>
+              <path d="M52 117 L26 100" stroke="#1f2421" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <path d="M106 117 L132 100" stroke="#ffd5b8" stroke-width="11" stroke-linecap="round"/>
+              <path d="M106 117 L132 100" stroke="#1f2421" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <!-- Yellow Shorts -->
+              <path d="M47 146 L111 146 L114 166 L83 166 L79 156 L75 166 L44 166 Z" fill="#ffd13b" stroke="#1f2421" stroke-width="4.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="speech-bubble font-hand">
+            "Oho! <span style="color:#ef3e36;">Happy Birthday Cutie Khushu!</span> Ready for your Chocobi-level birthday adventure?"
+          </div>
+        </div>
+
+        <!-- Featured Polaroid Photo: img/khushu.jpg -->
+        <div style="max-width: 265px; margin: 18px auto 22px;">
+          <div class="polaroid tilt-left">
+            <div class="washi-tape"></div>
+            <div class="photo-frame" data-slot="khushu">
+              <img data-photo="khushu" src="img/khushu.jpg" alt="Birthday Girl Khushu" />
+              <button type="button" class="swap-pill" onclick="openSinglePicker('khushu', event)">📷 Pick Photo</button>
+              <div class="photo-fallback" onclick="openSinglePicker('khushu', event)">
+                <span style="font-size: 32px; margin-bottom: 4px;">📸</span>
+                <strong style="font-size: 13px;">Tap to add img/khushu.jpg</strong>
+                <span class="font-hand" style="font-size: 15px; color: #555;">(Displays immediately!)</span>
+              </div>
+            </div>
+            <p class="polaroid-caption">Birthday Girl Khushu ✨</p>
+            <span class="sticker-tag">100% Cutie!</span>
+          </div>
+        </div>
+
+        <button class="comic-btn btn-lg bg-red" onclick="fireConfetti(85); goToPage(2)">
+          Open Your Birthday Surprise! →
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PAGE 2: CHOCOBI SURPRISE & CUTIE REPORT
+         ===================================================== -->
+    <section id="page-2" class="page-view">
+      <div class="comic-card">
+        <div class="badge-row">
+          <span class="comic-badge bg-green">🍫 CHOCOBI SECRET BOX</span>
+          <span style="font-size: 13px; font-weight: 700; color: #555;">Page 2 of 4</span>
+        </div>
+
+        <h2 class="section-title">
+          Shinchan's <span style="color:#2ca856;">Chocobi</span> Surprise!
+        </h2>
+        <p class="subtitle font-hand">
+          Tap the green Chocobi star box below to pop out 5 sweet birthday notes for Khushu!
+        </p>
+
+        <div class="chocobi-wrap">
+          <button id="chocobi-btn" class="chocobi-btn" onclick="openChocobiNote(event)" aria-label="Tap Chocobi Box">
+            <svg viewBox="0 0 220 180" width="195" height="160" xmlns="http://www.w3.org/2000/svg">
+              <!-- Hexagonal Green Chocobi Box -->
+              <polygon points="55,14 165,14 202,90 165,166 55,166 18,90" fill="#4cd97b" stroke="#1f2421" stroke-width="5" stroke-linejoin="round"/>
+              <polygon points="62,26 158,26 188,90 158,154 62,154 32,90" fill="#37c466" stroke="#ffd13b" stroke-width="3.5" stroke-dasharray="7 5"/>
+              <!-- Stars -->
+              <polygon points="65,43 69,51 78,52 71,58 73,67 65,62 57,67 59,58 52,52 61,51" fill="#ffd13b" stroke="#1f2421" stroke-width="2"/>
+              <polygon points="155,43 159,51 168,52 161,58 163,67 155,62 147,67 149,58 142,52 151,51" fill="#ffd13b" stroke="#1f2421" stroke-width="2"/>
+              <polygon points="110,125 114,133 123,134 116,140 118,149 110,144 102,149 104,140 97,134 106,133" fill="#ffd13b" stroke="#1f2421" stroke-width="2"/>
+              <!-- Pink Crocodile Mascot -->
+              <ellipse cx="110" cy="68" rx="22" ry="15" fill="#ff6b9d" stroke="#1f2421" stroke-width="3"/>
+              <circle cx="102" cy="62" r="4" fill="#fff" stroke="#1f2421" stroke-width="2"/>
+              <circle cx="102" cy="62" r="1.8" fill="#1f2421"/>
+              <circle cx="118" cy="62" r="4" fill="#fff" stroke="#1f2421" stroke-width="2"/>
+              <circle cx="118" cy="62" r="1.8" fill="#1f2421"/>
+              <path d="M97 72 Q110 80 123 72" fill="none" stroke="#1f2421" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- CHOCOBI Label -->
+              <rect x="52" y="86" width="116" height="30" rx="10" fill="#ffd13b" stroke="#1f2421" stroke-width="3.5"/>
+              <text x="110" y="107" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="#ef3e36">CHOCOBI ★</text>
+            </svg>
+            <span class="comic-badge bg-yellow" style="margin-top:4px;">
+              👆 Tap Box (<span id="note-counter">0</span>/5 Unlocked)
+            </span>
+          </button>
+
+          <div class="note-box font-hand" id="chocobi-message">
+            Tap the Chocobi box above to reveal your first birthday note! ✨
+          </div>
+        </div>
+
+        <!-- Split Grid: img/khushu1.jpg + Khushu's Official Report Card -->
+        <div class="split-grid">
+          <div class="polaroid tilt-right">
+            <div class="washi-tape washi-yellow"></div>
+            <div class="photo-frame" data-slot="khushu1">
+              <img data-photo="khushu1" src="img/khushu1.jpg" alt="Certified Cutie Patootie Khushu" />
+              <button type="button" class="swap-pill" onclick="openSinglePicker('khushu1', event)">📷 Pick</button>
+              <div class="photo-fallback" onclick="openSinglePicker('khushu1', event)">
+                <span style="font-size: 26px;">📸</span>
+                <strong style="font-size: 11px;">Tap to add img/khushu1.jpg</strong>
+              </div>
+            </div>
+            <p class="polaroid-caption" style="font-size: 18px;">Certified Cutie Patootie 💖</p>
+          </div>
+
+          <div>
+            <div style="font-size: 13px; font-weight: 700; margin-bottom: 8px; text-align: center;">
+              📋 Khushu's Official Report Card
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-label">
+                <span>Cuteness</span>
+                <span style="color:#ef3e36;">1000%</span>
+              </div>
+              <div class="stat-track">
+                <div class="stat-fill" style="width:100%; background:#ef3e36;"></div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-label">
+                <span>Drama & Mischief</span>
+                <span style="color:#2ca856;">99%</span>
+              </div>
+              <div class="stat-track">
+                <div class="stat-fill" style="width:99%; background:#4cd97b;"></div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-label">
+                <span>Smile Power</span>
+                <span style="color:#1b998b;">∞</span>
+              </div>
+              <div class="stat-track">
+                <div class="stat-fill" style="width:100%; background:#ffd13b;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="comic-btn btn-md bg-white" onclick="prevPage()">← Back</button>
+          <button class="comic-btn btn-md bg-yellow" style="flex:1;" onclick="goToPage(3)">
+            Next: See Iconic Moments →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PAGE 3: KHUSHU'S PHOTO SCRAPBOOK
+         ===================================================== -->
+    <section id="page-3" class="page-view">
+      <div class="comic-card">
+        <div class="badge-row">
+          <span class="comic-badge" style="background:#ff6b9d; color:#fff;">📸 CUTIE ARCHIVES</span>
+          <span style="font-size: 13px; font-weight: 700; color: #555;">Page 3 of 4</span>
+        </div>
+
+        <h2 class="section-title">
+          Khushu's <span style="color:#ef3e36;">Iconic</span> Moments 📸
+        </h2>
+        <p class="subtitle font-hand">
+          Tap any Polaroid to shower it with confetti & Shiro's paw of approval!
+        </p>
+
+        <!-- Two Side-by-Side Polaroids -->
+        <div class="gallery-pair">
+          <div class="polaroid tilt-left" style="cursor:pointer;" onclick="fireConfetti(45); popSfx(event, 'Main Character Energy! ✨')">
+            <div class="washi-tape"></div>
+            <div class="photo-frame" data-slot="khushu">
+              <img data-photo="khushu" src="img/khushu.jpg" alt="Khushu smiling warmly" />
+              <button type="button" class="swap-pill" onclick="openSinglePicker('khushu', event)">📷 Pick</button>
+              <div class="photo-fallback" onclick="openSinglePicker('khushu', event)">
+                <span style="font-size: 24px;">📸</span>
+                <strong style="font-size: 11px;">img/khushu.jpg</strong>
+              </div>
+            </div>
+            <p class="polaroid-caption" style="font-size: 18px;">Prettiest Smile 💖</p>
+          </div>
+
+          <div class="polaroid tilt-right" style="cursor:pointer;" onclick="fireConfetti(45); popSfx(event, 'Too Cute to Handle! 🎀')">
+            <div class="washi-tape washi-teal"></div>
+            <div class="photo-frame" data-slot="khushu1">
+              <img data-photo="khushu1" src="img/khushu1.jpg" alt="Khushu graceful pose" />
+              <button type="button" class="swap-pill" onclick="openSinglePicker('khushu1', event)">📷 Pick</button>
+              <div class="photo-fallback" onclick="openSinglePicker('khushu1', event)">
+                <span style="font-size: 24px;">📸</span>
+                <strong style="font-size: 11px;">img/khushu1.jpg</strong>
+              </div>
+            </div>
+            <p class="polaroid-caption" style="font-size: 18px;">Grace & Chaos 🌼</p>
+          </div>
+        </div>
+
+        <!-- Featured 3rd Polaroid + Inline SVG Shiro Puppy -->
+        <div class="gallery-feature">
+          <div class="polaroid tilt-slight" style="cursor:pointer;" onclick="fireConfetti(55); popSfx(event, 'Shiro says Woof! Happy Birthday! 🐶')">
+            <div class="washi-tape washi-yellow"></div>
+            <div class="photo-frame" data-slot="khushu2">
+              <img data-photo="khushu2" src="img/khushu2.jpg" alt="Khushu glowing portrait" />
+              <button type="button" class="swap-pill" onclick="openSinglePicker('khushu2', event)">📷 Pick Photo</button>
+              <div class="photo-fallback" onclick="openSinglePicker('khushu2', event)">
+                <span style="font-size: 30px;">📸</span>
+                <strong style="font-size: 12px;">Tap to add img/khushu2.jpg</strong>
+              </div>
+            </div>
+            <p class="polaroid-caption">Forever Shining Star 🌟</p>
+          </div>
+
+          <!-- Fluffy White Shiro Puppy Sticker -->
+          <div class="shiro-sticker" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <path d="M35 45 C25 32, 45 20, 60 28 C75 20, 95 32, 85 45 C98 55, 92 80, 76 82 C68 90, 52 90, 44 82 C28 80, 22 55, 35 45 Z" fill="#ffffff" stroke="#1f2421" stroke-width="4.5"/>
+              <ellipse cx="28" cy="58" rx="9" ry="15" transform="rotate(18 28 58)" fill="#ffffff" stroke="#1f2421" stroke-width="4"/>
+              <ellipse cx="92" cy="58" rx="9" ry="15" transform="rotate(-18 92 58)" fill="#ffffff" stroke="#1f2421" stroke-width="4"/>
+              <circle cx="49" cy="56" r="3.5" fill="#1f2421"/>
+              <circle cx="71" cy="56" r="3.5" fill="#1f2421"/>
+              <ellipse cx="60" cy="64" rx="4.5" ry="3.2" fill="#1f2421"/>
+              <path d="M53 71 Q60 77 67 71" fill="none" stroke="#1f2421" stroke-width="3" stroke-linecap="round"/>
+              <rect x="44" y="83" width="32" height="8" rx="4" fill="#2ec4b6" stroke="#1f2421" stroke-width="3"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="comic-btn btn-md bg-white" onclick="prevPage()">← Back</button>
+          <button class="comic-btn btn-md bg-teal" style="flex:1;" onclick="goToPage(4)">
+            Next: Make a Birthday Wish! →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PAGE 4: INTERACTIVE BIRTHDAY CAKE & HEARTFELT NOTE
+         ===================================================== -->
+    <section id="page-4" class="page-view">
+      <div class="comic-card">
+        <div class="badge-row">
+          <span class="comic-badge bg-yellow">🎂 MAKE A WISH</span>
+          <span style="font-size: 13px; font-weight: 700; color: #555;">Page 4 of 4</span>
+        </div>
+
+        <h2 class="section-title">
+          Make a Wish, <span style="color:#ef3e36;">Cutie Khushu!</span>
+        </h2>
+        <p id="cake-status" class="subtitle font-hand">
+          Tap the button below to blow out your birthday candles! 🕯️✨
+        </p>
+
+        <!-- Layered Strawberry & Chocolate Birthday Cake -->
+        <div class="cake-stage">
+          <svg viewBox="0 0 260 195" width="245" height="184" xmlns="http://www.w3.org/2000/svg" style="cursor:pointer;" onclick="blowCandles(event)">
+            <!-- Plate -->
+            <ellipse cx="130" cy="178" rx="112" ry="13" fill="#ffffff" stroke="#1f2421" stroke-width="4"/>
+
+            <!-- Bottom Chocolate Tier -->
+            <rect x="42" y="120" width="176" height="54" rx="14" fill="#6d432e" stroke="#1f2421" stroke-width="4.5"/>
+            <!-- Strawberry Frosting Drips -->
+            <path d="M42 132 Q58 148 74 132 Q90 148 106 132 Q122 148 138 132 Q154 148 170 132 Q186 148 202 132 L218 132 L218 120 L42 120 Z" fill="#ff7aa8" stroke="#1f2421" stroke-width="3.5" stroke-linejoin="round"/>
+
+            <!-- Top Strawberry Tier -->
+            <rect x="68" y="72" width="124" height="48" rx="12" fill="#ff6b9d" stroke="#1f2421" stroke-width="4.5"/>
+            <!-- Vanilla Cream Drips -->
+            <path d="M68 83 Q84 97 100 83 Q116 97 132 83 Q148 97 164 83 Q180 97 192 83 L192 72 L68 72 Z" fill="#fffdf5" stroke="#1f2421" stroke-width="3.5" stroke-linejoin="round"/>
+
+            <!-- 3 Candles + Animated Flames + Smoke -->
+            <!-- Candle 1 -->
+            <rect x="92" y="40" width="10" height="32" rx="3" fill="#2ec4b6" stroke="#1f2421" stroke-width="3"/>
+            <path class="candle-flame" d="M97 18 C103 26, 103 35, 97 37 C91 35, 91 26, 97 18 Z" fill="#ffd13b" stroke="#ef3e36" stroke-width="2"/>
+            <path class="smoke-puff" d="M97 34 Q92 26 98 18 Q103 11 96 4" fill="none" stroke="#8d99ae" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Candle 2 -->
+            <rect x="125" y="34" width="10" height="38" rx="3" fill="#ffd13b" stroke="#1f2421" stroke-width="3"/>
+            <path class="candle-flame" d="M130 12 C136 20, 136 29, 130 31 C124 29, 124 20, 130 12 Z" fill="#ffd13b" stroke="#ef3e36" stroke-width="2"/>
+            <path class="smoke-puff" d="M130 28 Q125 20 131 12 Q136 5 129 0" fill="none" stroke="#8d99ae" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Candle 3 -->
+            <rect x="158" y="40" width="10" height="32" rx="3" fill="#4cd97b" stroke="#1f2421" stroke-width="3"/>
+            <path class="candle-flame" d="M163 18 C169 26, 169 35, 163 37 C157 35, 157 26, 163 18 Z" fill="#ffd13b" stroke="#ef3e36" stroke-width="2"/>
+            <path class="smoke-puff" d="M163 34 Q158 26 164 18 Q169 11 162 4" fill="none" stroke="#8d99ae" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+
+          <button id="blow-btn" class="comic-btn btn-md bg-red" onclick="blowCandles(event)" style="margin-top: 6px;">
+            Blow Out Candles 🎂
+          </button>
+        </div>
+
+        <!-- Heartfelt Birthday Letter -->
+        <article class="letter-card font-hand">
+          <h3 style="font-family:'Fredoka',sans-serif;">💌 A Birthday Note For You, Khushu</h3>
+          <p>
+            Happy Birthday, cutie! 🥳 Having a friend like you makes every single day brighter, funnier, and way more memorable.
+          </p>
+          <p>
+            Just like Shinchan never runs out of energy (or Chocobi!), I hope your year ahead is overflowing with endless laughter, spontaneous adventures, good vibes, and every wish you secretly make today.
+          </p>
+          <p style="margin-bottom:0; color:#ef3e36;">
+            Keep smiling that gorgeous smile—you deserve all the happiness in the world! ❤️✨
+          </p>
+        </article>
+
+        <div class="nav-footer">
+          <button class="comic-btn btn-md bg-white" onclick="prevPage()">← Back</button>
+          <button class="comic-btn btn-md bg-yellow" style="flex:1;" onclick="relightCandles(); goToPage(1)">
+            Replay Surprise ↺
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =====================================================
+       1. PURE HTML5 CANVAS CONFETTI ENGINE (ZERO DEPENDENCIES)
+       ===================================================== */
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    const CONFETTI_COLORS = ['#ef3e36', '#ffd13b', '#2ec4b6', '#4cd97b', '#ff6b9d'];
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function fireConfetti(count = 75) {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -15 - Math.random() * 80,
+          w: 7 + Math.random() * 7,
+          h: 10 + Math.random() * 8,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          vx: (Math.random() - 0.5) * 5.5,
+          vy: 2.8 + Math.random() * 4.5,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10
+        });
+      }
+      if (!animId) {
+        renderConfetti();
+      }
+    }
+
+    function renderConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06; // gentle gravity
+        p.rot += p.vRot;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.strokeStyle = '#1f2421';
+        ctx.lineWidth = 1.2;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+
+        if (p.y > canvas.height + 30) {
+          particles.splice(i, 1);
+        }
+      }
+
+      if (particles.length > 0) {
+        animId = requestAnimationFrame(renderConfetti);
+      } else {
+        animId = null;
+      }
+    }
+
+    function popSfx(event, label) {
+      const el = document.createElement('div');
+      el.className = 'sfx-pop';
+      el.textContent = label;
+      const x = event && event.clientX ? event.clientX : window.innerWidth / 2;
+      const y = event && event.clientY ? event.clientY : window.innerHeight * 0.35;
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1150);
+    }
+
+    /* =====================================================
+       2. MULTI-PAGE NAVIGATION CONTROLLER
+       ===================================================== */
+    let currentPage = 1;
+    const TOTAL_PAGES = 4;
+
+    function goToPage(page) {
+      if (page < 1 || page > TOTAL_PAGES) return;
+      currentPage = page;
+
+      for (let i = 1; i <= TOTAL_PAGES; i++) {
+        const view = document.getElementById('page-' + i);
+        const dot = document.getElementById('dot-' + i);
+        if (view) view.classList.toggle('active', i === currentPage);
+        if (dot) dot.classList.toggle('active', i === currentPage);
+      }
+
+      const prevBtn = document.getElementById('btn-prev');
+      if (prevBtn) prevBtn.disabled = currentPage === 1;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      fireConfetti(45);
+    }
+
+    function prevPage() {
+      if (currentPage > 1) goToPage(currentPage - 1);
+    }
+
+    /* =====================================================
+       3. PAGE 2: INTERACTIVE CHOCOBI BOX
+       ===================================================== */
+    const CHOCOBI_NOTES = [
+      "1/5: You bring main-character sunshine wherever you go, Khushu! ☀️",
+      "2/5: Even Shinchan would share his last Chocobi star with you! 🍫⭐",
+      "3/5: Your laugh is literally the best mood-booster on the planet! 😂💖",
+      "4/5: Never change your iconic, adorable, slightly chaotic energy! 🎀",
+      "5/5: Wishing you a year filled with pure magic & happy memories! 🥳✨"
+    ];
+    let chocobiIdx = 0;
+
+    function openChocobiNote(event) {
+      const btn = document.getElementById('chocobi-btn');
+      const msgEl = document.getElementById('chocobi-message');
+      const countEl = document.getElementById('note-counter');
+
+      btn.classList.remove('shake');
+      void btn.offsetWidth; // trigger reflow for repeat shake
+      btn.classList.add('shake');
+
+      msgEl.textContent = CHOCOBI_NOTES[chocobiIdx];
+      chocobiIdx = (chocobiIdx + 1) % CHOCOBI_NOTES.length;
+
+      const currentCount = parseInt(countEl.textContent, 10);
+      if (currentCount < 5) {
+        countEl.textContent = currentCount + 1;
+      }
+
+      fireConfetti(60);
+      popSfx(event, 'Chocobi Star! ⭐');
+    }
+
+    /* =====================================================
+       4. PAGE 4: INTERACTIVE BIRTHDAY CAKE CANDLES
+       ===================================================== */
+    let candlesOut = false;
+
+    function blowCandles(event) {
+      const flames = document.querySelectorAll('.candle-flame');
+      const smokes = document.querySelectorAll('.smoke-puff');
+      const status = document.getElementById('cake-status');
+      const blowBtn = document.getElementById('blow-btn');
+
+      if (!candlesOut) {
+        flames.forEach(f => f.classList.add('out'));
+        smokes.forEach(s => s.classList.add('rising'));
+        candlesOut = true;
+        status.innerHTML = "🎉 <strong style='color:#ef3e36;'>YAY!! Wish made!</strong> Happy Birthday Cutie Khushu!! 🥳";
+        blowBtn.textContent = "Relight Candles 🕯️";
+        blowBtn.classList.remove('bg-red');
+        blowBtn.classList.add('bg-teal');
+        fireConfetti(160);
+        popSfx(event, 'HAPPY BIRTHDAY KHUSHU! 🎂');
+      } else {
+        relightCandles();
+      }
+    }
+
+    function relightCandles() {
+      const flames = document.querySelectorAll('.candle-flame');
+      const smokes = document.querySelectorAll('.smoke-puff');
+      const status = document.getElementById('cake-status');
+      const blowBtn = document.getElementById('blow-btn');
+
+      flames.forEach(f => f.classList.remove('out'));
+      smokes.forEach(s => s.classList.remove('rising'));
+      candlesOut = false;
+      status.textContent = "Tap the button below to blow out your birthday candles! 🕯️✨";
+      blowBtn.textContent = "Blow Out Candles 🎂";
+      blowBtn.classList.remove('bg-teal');
+      blowBtn.classList.add('bg-red');
+    }
+
+    /* =====================================================
+       5. SMART PHOTO LOADER (.JPG -> .JPEG + SANDBOX PICKER)
+       ===================================================== */
+    const SLOTS = ['khushu', 'khushu1', 'khushu2'];
+    const STORAGE_KEY = 'khushu_scrapbook_v2_';
+    let targetSlot = 'khushu';
+    const missingSet = new Set();
+
+    function setSlotState(slot, isLoaded, dataUrl) {
+      const frames = document.querySelectorAll('.photo-frame[data-slot="' + slot + '"]');
+      frames.forEach(frame => {
+        const img = frame.querySelector('img');
+        if (isLoaded) {
+          frame.classList.remove('missing');
+          if (dataUrl && img) img.src = dataUrl;
+          missingSet.delete(slot);
+        } else {
+          frame.classList.add('missing');
+          missingSet.add(slot);
+        }
+      });
+
+      const loadAllBtn = document.getElementById('load-all-btn');
+      if (loadAllBtn) {
+        loadAllBtn.classList.toggle('hidden', missingSet.size === 0);
+      }
+    }
+
+    function initPhotos() {
+      SLOTS.forEach(slot => {
+        try {
+          const cached = localStorage.getItem(STORAGE_KEY + slot);
+          if (cached) {
+            setSlotState(slot, true, cached);
+            return;
+          }
+        } catch (e) {}
+
+        const imgs = document.querySelectorAll('img[data-photo="' + slot + '"]');
+        imgs.forEach(img => {
+          img.dataset.step = 'jpg';
+          img.onload = function () {
+            if (img.naturalWidth > 0) setSlotState(slot, true);
+          };
+          img.onerror = function () {
+            if (img.dataset.step === 'jpg') {
+              img.dataset.step = 'jpeg';
+              img.src = 'img/' + slot + '.jpeg';
+            } else {
+              setSlotState(slot, false);
+            }
+          };
+          if (img.complete) {
+            if (img.naturalWidth > 0) setSlotState(slot, true);
+            else img.onerror();
+          }
+        });
+      });
+    }
+
+    function savePickedFile(file, slot, done) {
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const image = new Image();
+        image.onload = function () {
+          const maxSide = 850;
+          let w = image.width;
+          let h = image.height;
+          if (w > maxSide || h > maxSide) {
+            if (w > h) {
+              h = Math.round((h * maxSide) / w);
+              w = maxSide;
+            } else {
+              w = Math.round((w * maxSide) / h);
+              h = maxSide;
+            }
+          }
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          c.getContext('2d').drawImage(image, 0, 0, w, h);
+          const dataUrl = c.toDataURL('image/jpeg', 0.86);
+          try {
+            localStorage.setItem(STORAGE_KEY + slot, dataUrl);
+          } catch (e) {}
+          setSlotState(slot, true, dataUrl);
+          if (done) done();
+        };
+        image.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openSinglePicker(slot, event) {
+      if (event) event.stopPropagation();
+      targetSlot = slot;
+      const input = document.getElementById('single-picker');
+      input.value = '';
+      input.click();
+    }
+
+    function openMultiPicker() {
+      const input = document.getElementById('multi-picker');
+      input.value = '';
+      input.click();
+    }
+
+    document.getElementById('single-picker').addEventListener('change', function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      savePickedFile(file, targetSlot, () => {
+        fireConfetti(65);
+        popSfx(null, 'Photo Added! 📸✨');
+      });
+    });
+
+    document.getElementById('multi-picker').addEventListener('change', function (e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const unassigned = [];
+      const used = new Set();
+
+      files.forEach(f => {
+        const name = f.name.toLowerCase();
+        if (name.includes('khushu2') && !used.has('khushu2')) {
+          used.add('khushu2');
+          savePickedFile(f, 'khushu2');
+        } else if (name.includes('khushu1') && !used.has('khushu1')) {
+          used.add('khushu1');
+          savePickedFile(f, 'khushu1');
+        } else if (name.includes('khushu') && !used.has('khushu')) {
+          used.add('khushu');
+          savePickedFile(f, 'khushu');
+        } else {
+          unassigned.push(f);
+        }
+      });
+
+      SLOTS.forEach(s => {
+        if (!used.has(s) && unassigned.length > 0) {
+          used.add(s);
+          savePickedFile(unassigned.shift(), s);
+        }
+      });
+
+      fireConfetti(95);
+      popSfx(null, 'All Photos Loaded! 💖');
+    });
+
+    // Run immediately on script execution so content & confetti appear with zero delay
+    initPhotos();
+    fireConfetti(85);
+  </script>
+</body>
+</html>
